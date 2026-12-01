@@ -187,22 +187,13 @@ resource "aws_cloudtrail" "audit_replication_data_events" {
   is_organization_trail         = false
   enable_logging                = true
 
-  advanced_event_selector {
-    field_selector {
-      field  = "eventCategory"
-      equals = ["Data"]
-    }
-    field_selector {
-      field  = "eventName"
-      equals = ["PutObject"]
-    }
-    field_selector {
-      field       = "resources.ARN"
-      starts_with = ["arn:aws:s3:::${var.log_archive_bucket_name}/"]
-    }
-    field_selector {
-      field  = "resources.type"
-      equals = ["AWS::S3::Object"]
+  event_selector {
+    include_management_events = false
+    read_write_type           = "WriteOnly"
+
+    data_resource {
+      type   = "AWS::S3::Object"
+      values = ["arn:aws:s3:::${var.log_archive_bucket_name}/"]
     }
   }
 
