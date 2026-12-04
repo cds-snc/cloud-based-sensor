@@ -188,7 +188,9 @@ resource "aws_cloudtrail" "audit_replication_data_events" {
   enable_logging                = true
 
   event_selector {
-    include_management_events = false
+    # Compliance requires IncludeManagementEvents=true OR ReadWriteType=All.
+    # Enable management events and keep S3 data events restricted to writes.
+    include_management_events = true
     read_write_type           = "WriteOnly"
 
     data_resource {
