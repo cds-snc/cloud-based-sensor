@@ -30,7 +30,7 @@ permissions:
 
 jobs:
   retrieve-accounts:
-    uses: cds-snc/cloud-based-sensor/.github/workflows/retrieve-accounts.yml@d0c79062ef369b31f93504c4b9599665fe792f7b # main
+    uses: cds-snc/cloud-based-sensor/.github/workflows/retrieve-accounts.yml@b5bde808cb0091f94e05e3e25ae9624cba763d0d # main
 
   terragrunt-apply:
     needs: retrieve-accounts
@@ -46,7 +46,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Setup terraform tools
-        uses: cds-snc/terraform-tools-setup@36df0d7572a15921998170395475093c183d720a # v1.3.0
+        uses: cds-snc/terraform-tools-setup@f174437d0bea50dbbbbe50678eede73ba899a22b # v1.3.1
 
       - uses: cds-snc/paths-filter@b316143212d841aed668b7b29240c719d603a9b9 # v2.10.4
         id: filter
